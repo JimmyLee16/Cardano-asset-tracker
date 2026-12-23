@@ -1,0 +1,10 @@
+services:
+  tracker:
+    build: .
+    container_name: cardano-asset-tracker
+    restart: unless-stopped
+    volumes:
+      # Mount thư mục chứa config.json + state.json + history/ từ host
+      - ./data:/data
+    # Mặc định: watch mỗi 30 phút. Đổi chu kỳ ở đây nếu muốn:
+    # command: ["--watch", "15", "--report", "/data/report.html"]

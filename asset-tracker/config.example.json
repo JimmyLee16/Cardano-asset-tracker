@@ -1,0 +1,33 @@
+{
+  "network": "mainnet",
+  "koios_base_url": "https://api.koios.rest/api/v1",
+  "koios_token": "",
+  "price_enabled": true,
+  "message_lang": "vi",
+  "state_file": "state.json",
+  "history_dir": "history",
+  "notify": {
+    "on_start": false,
+    "telegram": {
+      "enabled": false,
+      "bot_token": "DÁN_BOT_TOKEN_CỦA_BẠN_VÀO_ĐÂY",
+      "chat_id": "DÁN_CHAT_ID_VÀO_ĐÂY"
+    },
+    "discord": {
+      "enabled": false,
+      "webhook_url": ""
+    }
+  },
+  "wallets": [
+    {
+      "label": "vi-chinh",
+      "type": "stake",
+      "address": "stake1uxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    {
+      "label": "vi-lanh",
+      "type": "address",
+      "address": "addr1qxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    }
+  ]
+}
