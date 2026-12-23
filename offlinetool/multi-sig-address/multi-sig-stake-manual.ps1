@@ -1,4 +1,4 @@
-<#
+﻿<#
 PowerShell Manual Cardano Multisig Stake Address Flow with Interactive Navigation
 Bilingual Support: English & Vietnamese
 - Creates multisig stake addresses using shared derivation path (1854H/1815H/0H/2)

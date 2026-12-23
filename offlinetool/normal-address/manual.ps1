@@ -1,4 +1,4 @@
-<#
+﻿<#
 PowerShell Manual Cardano-Address Flow with Interactive Navigation
 Bilingual Support: English & Vietnamese
 - Generates or uses an existing mnemonic (phrase.prv) or manually inputs

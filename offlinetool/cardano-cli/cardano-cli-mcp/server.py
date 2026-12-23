@@ -512,6 +512,7 @@ def transaction_sign(
     ]
     for skey in (skey_files or ["payment.skey"]):
         args += ["--signing-key-file", str(resolve_path(skey))]
+    args += get_network_args()
     args += ["--out-file", str(resolve_path(out_file))]
 
     result = run_cli_with_files(args, output_files=[out_file])
@@ -535,6 +536,7 @@ def transaction_witness(
         "conway", "transaction", "witness",
         "--tx-body-file", str(resolve_path(tx_body_file)),
         "--signing-key-file", str(resolve_path(skey_file)),
+    ] + get_network_args() + [
         "--out-file", str(resolve_path(out_file)),
     ]
     result = run_cli_with_files(args, output_files=[out_file])
@@ -1152,9 +1154,18 @@ def read_workspace_file(filename: str) -> str:
         filename: Name of the file in the workspace
     """
     p = resolve_path(filename)
+    # Security: chỉ đọc file BÊN TRONG workspace — chặn path traversal ("../")
+    # và absolute path trỏ ra ngoài, vì MCP client có thể bị prompt-injection.
+    ws = ensure_workspace().resolve()
+    resolved = p.resolve()
+    if resolved != ws and ws not in resolved.parents:
+        return json.dumps({
+            "error": "Access denied: can only read files inside the workspace",
+            "workspace": str(ws),
+        })
     if not p.exists():
         return json.dumps({"error": f"File {filename} not found", "path": str(p)})
-    content = p.read_text()
+    content = p.read_text(encoding="utf-8")
     return json.dumps({"filename": filename, "content": content}, indent=2)
 
 
@@ -1283,7 +1294,7 @@ def create_multisig_script(
         }
 
     p = resolve_path(out_file)
-    p.write_text(json.dumps(script, indent=2))
+    p.write_text(json.dumps(script, indent=2), encoding="utf-8")
     return json.dumps({
         "success": True,
         "script_type": script_type,
@@ -1352,7 +1363,7 @@ def create_time_locked_multisig_script(
         script = {"type": "all", "scripts": all_scripts}
 
     p = resolve_path(out_file)
-    p.write_text(json.dumps(script, indent=2))
+    p.write_text(json.dumps(script, indent=2), encoding="utf-8")
     return json.dumps({
         "success": True,
         "required": required,

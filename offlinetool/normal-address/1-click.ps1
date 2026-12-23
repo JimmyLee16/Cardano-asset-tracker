@@ -1,4 +1,4 @@
-<#
+﻿<#
 PowerShell One-Click Cardano-Address Flow (Fixed)
 - Generates or uses an existing 15-word mnemonic (phrase.prv)
 - Derives root, payment and stake keys (uses chain code for derivation then exports public keys without chain code)

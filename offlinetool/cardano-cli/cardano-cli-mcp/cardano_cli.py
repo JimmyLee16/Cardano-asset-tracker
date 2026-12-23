@@ -81,7 +81,7 @@ def run_cli_with_files(
         for fname in output_files:
             p = resolve_path(fname)
             if p.exists():
-                files[fname] = p.read_text()
+                files[fname] = p.read_text(encoding="utf-8")
 
     result["files"] = files
     return result

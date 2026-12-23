@@ -1,4 +1,4 @@
-<#
+﻿<#
 PowerShell Manual Cardano Multisig Address Flow with Interactive Navigation
 Bilingual Support: English & Vietnamese
 - Creates multisig wallets using shared derivation path (1854H)

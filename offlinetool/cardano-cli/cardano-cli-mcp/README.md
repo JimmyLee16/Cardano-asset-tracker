@@ -112,9 +112,24 @@ cd cardano-cli-mcp
 python server.py
 ```
 
+## Testing
+
+```bash
+pip install pytest
+python -m pytest tests/ -v
+```
+
+34+ unit tests — mock subprocess nên **không cần cardano-cli thật** để chạy.
+Coverage: config resolution, CLI wrapper (timeout/error paths), multisig script
+logic, workspace security (path-traversal guard).
+
+📚 Danh sách đầy đủ 55 tools kèm mô tả: [TOOLS.md](TOOLS.md)
+
 ## Security
 
 - **Never share** `.skey` files or `mnemonic.txt`
+- `read_workspace_file` giới hạn trong workspace — chặn path traversal kể cả
+  khi MCP client bị prompt-injection
 - Keep signing keys on air-gapped machines for production
 - The MCP server stores all generated files in the workspace directory
 - Review all transaction details before signing
