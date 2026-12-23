@@ -24,6 +24,11 @@ cardano-cli-11.0.0.0-win64/
 
 ## MCP Server Setup
 
+> ⚠️ **mcp 2.x breaking change**: package `mcp` từ bản 2.0 đổi API
+> (`FastMCP` → `MCPServer`). Server này đang pin `mcp<2` trong
+> requirements.txt theo khuyến nghị migration chính thức. Migrate sang v2
+> là công việc tương lai — PR welcome.
+
 ### 1. Install Python dependencies
 
 ```bash

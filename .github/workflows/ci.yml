@@ -24,7 +24,7 @@ jobs:
         run: python -m compileall asset-tracker offlinetool -q
 
       - name: Install deps
-        run: pip install pytest requests mcp
+        run: pip install pytest requests "mcp>=1.28.0,<2"
 
       - name: pytest — asset-tracker (53 tests)
         run: python -m pytest asset-tracker/tests/ -q

@@ -2,7 +2,7 @@
 # Install: pip install -r requirements.txt
 
 # MCP SDK (includes transitive deps: pydantic, anyio, httpx, etc.)
-mcp>=1.28.0
+mcp>=1.28.0,<2  # mcp 2.x đổi API (FastMCP→MCPServer) — pin v1 cho tới khi migrate
 
 # --- Direct dependencies (pinned for reproducibility) ---
 
