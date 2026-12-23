@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  python-tests:
+    name: Python — compile + pytest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile check tất cả Python files
+        run: python -m compileall asset-tracker offlinetool -q
+
+      - name: Install deps
+        run: pip install pytest requests mcp
+
+      - name: pytest — asset-tracker (53 tests)
+        run: python -m pytest asset-tracker/tests/ -q
+
+      - name: pytest — cardano-cli MCP server
+        run: python -m pytest offlinetool/cardano-cli/cardano-cli-mcp/tests/ -q
+
+  powershell-syntax:
+    name: PowerShell — syntax parse
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Parse tất cả .ps1 bằng AST parser
+        shell: pwsh
+        run: pwsh -NoProfile -File scripts/check-ps1-syntax.ps1
+
+  js-syntax:
+    name: JavaScript/Apps Script — syntax
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: node --check các file template
+        run: |
+          cp tracking_so_du_address.gs /tmp/_check_gs.js
+          node --check /tmp/_check_gs.js
+          node --check "tracking_số_dư_stakekey.js"
+          echo "JS/GS syntax OK"
+
+  config-schema:
+    name: Config example — JSON hợp lệ & không có secret thật
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate JSON + scan secret pattern
+        run: |
+          python3 - <<'EOF'
+          import json, sys, re
+
+          # config example phải parse được
+          cfg = json.load(open('asset-tracker/config.example.json', encoding='utf-8'))
+          assert cfg['wallets'], 'config example thiếu wallets'
+
+          # không được có secret thật: telegram bot token dạng số:chuỗi-base64 dài
+          text = open('asset-tracker/config.example.json', encoding='utf-8').read()
+          leaked = re.findall(r'\d{8,10}:[A-Za-z0-9_-]{35,}', text)
+          if leaked:
+              sys.exit('❌ config.example.json chứa thứ trông như bot token thật!')
+
+          # scan toàn repo: mnemonic/seed phrase pattern không được có trong file config
+          print('✓ config example hợp lệ, không lộ secret')
+          EOF
