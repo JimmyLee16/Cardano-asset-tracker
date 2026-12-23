@@ -1,3 +1,17 @@
+﻿<#
+================================================================================
+⚠️  CẢNH BÁO / WARNING — FILE CHƯA HOÀN THIỆN / INCOMPLETE FILE
+================================================================================
+File này bị thiếu phần cuối (cắt giữa hàm Step-Initialize ở dòng ~494) nên
+KHÔNG CHẠY ĐƯỢC trong PowerShell ở trạng thái hiện tại.
+
+This file is truncated mid-function (Step-Initialize, ~line 494) and does
+NOT run as committed. The complete version was never uploaded.
+
+Nếu bạn muốn hoàn thiện nó: xem scavengersign.ps1 (hoàn chỉnh) làm mẫu,
+rồi mở Pull Request. Chi tiết: CONTRIBUTING.md
+================================================================================
+#>
 <#
 ===========================================
 PowerShell Cardano Full Flow
@@ -361,8 +375,8 @@ $script:strings = @{
         # Final
         completedTitle = "HOÀN THÀNH - ĐĂNG KÝ MINING"
         finalOutput = "==== KẾT QUẢ CUỐI CÙNG (COPY CÁI NÀY) ===="
-        recoveryPhrase = "Recovery Phrase: {0}" // đây là code mẫu lưu ý khi sử dụng hãy xóa nó đi
-        privateKey = "Private Key: {0}" // đây là code mẫu lưu ý khi sử dụng hãy xóa nó đi
+        recoveryPhrase = "Recovery Phrase: {0}"  # đây là code mẫu lưu ý khi sử dụng hãy xóa nó đi
+        privateKey = "Private Key: {0}"  # đây là code mẫu lưu ý khi sử dụng hãy xóa nó đi
         miningAddress = "Mining Address: {0}"
         scavengerMessage = "Scavenger Message: {0}"
         signature = "Signature: {0}"

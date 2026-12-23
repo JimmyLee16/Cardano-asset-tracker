@@ -1,4 +1,4 @@
-## code check 1 lần số dư toàn bộ tài sản trong ví.
+﻿## code check 1 lần số dư toàn bộ tài sản trong ví.
 ## code check 1 lần toàn bộ tài sản có trong 1 địa chỉ thì đổi URL khác
 ## Thực thi qua power-shell windows
 $url1 = 'https://api.koios.rest/api/v1/account_info'

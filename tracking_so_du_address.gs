@@ -4,7 +4,7 @@
 var spreadsheetId = "google sheet id của bạn";
 var lastUpdateTimestamp = 0;
 var totalBalance ;
-var recipientEmail = email của bạn"
+var recipientEmail = "email của bạn";
 var check = "https://adastat.net/addresses/....." // lấy đường link trong web để copy vào đây.
 var currentTime = getCurrentTime();
 var telegramBotToken = "Bot token của bạn";

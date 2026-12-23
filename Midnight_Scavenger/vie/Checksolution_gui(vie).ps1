@@ -1,4 +1,4 @@
-# Midnight Scavenger Checker (Auto UTF-8 BOM)
+﻿# Midnight Scavenger Checker (Auto UTF-8 BOM)
 
 # --- AUTO FIX UTF-8 ENCODING WITH BOM (for PowerShell 5.1 GUI) ---
 

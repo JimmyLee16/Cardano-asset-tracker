@@ -1,4 +1,4 @@
-<#
+﻿<#
 ===========================================
 PowerShell One-Click Cardano-Address Flow
 + Auto CIP-30 Signature Output at End
