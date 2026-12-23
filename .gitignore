@@ -1,0 +1,43 @@
+# ─── Secrets & local config — KHÔNG BAO GIỜ commit ───
+config.json
+*.secret
+*.pem
+*.key
+*.skey
+mnemonic*
+phrase*
+*.xsk
+.env
+.env.*
+
+# ─── Tracker runtime data ───
+state.json
+history/
+asset-tracker/data/
+report*.html
+
+# ─── Python ───
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# ─── Node (nếu có) ───
+node_modules/
+
+# ─── MCP workspace — chứa key files generated ───
+workspace/
+offlinetool/cardano-cli/workspace/
+
+# ─── OS / editor rác ───
+Thumbs.db
+.DS_Store
+*.bak
+.vscode/
+.idea/
+
+# ─── PowerShell transcripts/logs ───
+*.log
+Powershell_transcript.*
